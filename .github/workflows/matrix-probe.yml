@@ -1,0 +1,24 @@
+name: matrix-probe
+on:
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "Free-form label so we can correlate in Splunk"
+        default: "probe-1"
+
+jobs:
+  fanout:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - name: identify
+        run: |
+          echo "matrix job ${{ matrix.idx }} of 10"
+          echo "run_label=${{ inputs.run_label }}"
+          echo "actor=${{ github.actor }}"
+          echo "repo=${{ github.repository }}"
+          echo "run_id=${{ github.run_id }}"
+          sleep 5
